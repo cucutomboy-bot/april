@@ -1,0 +1,143 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>For You ❤️</title>
+    <style>
+        body {
+            margin: 0;
+            padding: 0;
+            background: radial-gradient(circle, #1a0022 0%, #05000a 100%);
+            overflow: hidden;
+            height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            font-family: 'Segoe UI', Arial, sans-serif;
+        }
+        .star {
+            position: absolute;
+            background-color: #fff;
+            border-radius: 50%;
+            opacity: 0.6;
+        }
+        #sun-center {
+            position: absolute;
+            font-size: 2.2rem;
+            font-weight: 800;
+            color: #ff3366;
+            text-shadow: 0 0 20px #ff3366, 0 0 40px #ff0044;
+            z-index: 10;
+            user-select: none;
+            text-align: center;
+            animation: pulseSun 2s infinite alternate;
+        }
+        @keyframes pulseSun {
+            0% { transform: scale(1); }
+            100% { transform: scale(1.08); }
+        }
+        .planet {
+            position: absolute;
+            border-radius: 50%;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            color: #ffffff;
+            font-weight: bold;
+            font-size: 0.75rem;
+            white-space: nowrap;
+            user-select: none;
+            transition: transform 0.2s;
+        }
+        .planet span {
+            position: absolute;
+            text-shadow: 0 0 5px #000;
+            pointer-events: none;
+        }
+    </style>
+</head>
+<body>
+
+    <div id="sun-center">I LOVE YOU ❤️</div>
+
+    <script>
+        // GANTI NAMA-NAMA DI BAWAH INI SESUAI PANGGILAN SAYANG KALIAN, BRE!
+        const planetNames = [
+            "Ayang", "Sayangku", "Cantik", "Semesta", "Masa Depan", 
+            "Mine 🔐", "Gemes", "Love U", "Selamanya", "Dearest"
+        ];
+
+        for (let i = 0; i < 40; i++) {
+            const star = document.createElement('div');
+            star.className = 'star';
+            const size = Math.random() * 3;
+            star.style.width = size + 'px';
+            star.style.height = size + 'px';
+            star.style.left = Math.random() * 100 + 'vw';
+            star.style.top = Math.random() * 100 + 'vh';
+            document.body.appendChild(star);
+        }
+
+        const planets = [];
+        // Menyesuaikan radius agar pas di layar HP (lebih kecil dari versi desktop)
+        const isMobile = window.innerWidth < 600;
+
+        planetNames.forEach((name, index) => {
+            const planetEl = document.createElement('div');
+            planetEl.className = 'planet';
+            
+            const nameSpan = document.createElement('span');
+            nameSpan.innerText = name;
+            planetEl.appendChild(nameSpan);
+            document.body.appendChild(planetEl);
+
+            const radiusX = (isMobile ? 65 : 140) + (index * (isMobile ? 22 : 45)); 
+            const radiusY = (isMobile ? 35 : 70) + (index * (isMobile ? 11 : 22)); 
+            
+            const size = Math.random() * 15 + 30; 
+            planetEl.style.width = size + 'px';
+            planetEl.style.height = size + 'px';
+
+            const colors = ['rgba(255, 51, 102, 0.8)', 'rgba(157, 0, 255, 0.8)', 'rgba(0, 183, 255, 0.8)', 'rgba(255, 153, 0, 0.8)', 'rgba(255, 0, 128, 0.8)'];
+            const chosenColor = colors[index % colors.length];
+            
+            planetEl.style.backgroundColor = chosenColor;
+            planetEl.style.boxShadow = `0 0 15px ${chosenColor}, inset -4px -4px 8px rgba(0,0,0,0.6)`;
+
+            planets.push({
+                element: planetEl,
+                radiusX: radiusX,
+                radiusY: radiusY,
+                angle: Math.random() * Math.PI * 2,
+                speed: (0.01 + Math.random() * 0.01) * (Math.random() > 0.5 ? 1 : -1)
+            });
+        });
+
+        function animateUniverse() {
+            const centerX = window.innerWidth / 2;
+            const centerY = window.innerHeight / 2;
+
+            planets.forEach(p => {
+                p.angle += p.speed;
+                const x = centerX + Math.cos(p.angle) * p.radiusX - (p.element.offsetWidth / 2);
+                const y = centerY + Math.sin(p.angle) * p.radiusY - (p.element.offsetHeight / 2);
+
+                p.element.style.left = x + 'px';
+                p.element.style.top = y + 'px';
+
+                const scale = 1 + Math.sin(p.angle) * 0.2; 
+                p.element.style.transform = `scale(${scale})`;
+                
+                if (Math.sin(p.angle) < 0) {
+                    p.element.style.zIndex = 1;  
+                } else {
+                    p.element.style.zIndex = 15; 
+                }
+            });
+            requestAnimationFrame(animateUniverse);
+        }
+        animateUniverse();
+    </script>
+</body>
+</html>
